@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会员参会流程及常见问题Q&A</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #1a5fb4 0%, #1c71d8 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .flowchart-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+        
+        .flowchart-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .flowchart {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            min-width: 900px;
+            position: relative;
+        }
+        
+        .flow-step {
+            text-align: center;
+            padding: 18px 15px;
+            margin: 10px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            min-width: 120px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+            border: 2px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .flow-step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            border-color: #1a5fb4;
+        }
+        
+        .flow-step.active {
+            background: linear-gradient(135deg, #1a5fb4 0%, #1c71d8 100%);
+            color: white;
+            border-color: #1a5fb4;
+        }
+        
+        .flow-arrow {
+            margin: 0 5px;
+            align-self: center;
+            color: #6c757d;
+            font-size: 1.5rem;
+        }
+        
+        .branch-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 10px;
+        }
+        
+        .branch-connector {
+            width: 2px;
+            height: 30px;
+            background: #6c757d;
+            margin: 5px 0;
+        }
+        
+        .horizontal-flow {
+            display: flex;
+            align-items: center;
+        }
+        
+        .content-area {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .questions-panel {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+        }
+        
+        .panel-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaecef;
+            display: flex;
+            align-items: center;
+        }
+        
+        .panel-title i {
+            margin-right: 12px;
+            color: #1a5fb4;
+        }
+        
+        .search-box {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #dee2e6;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            border-color: #1a5fb4;
+            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.2);
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            font-size: 1.2rem;
+        }
+        
+        .questions-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .question-item {
+            margin-bottom: 15px;
+            border: 2px solid #eaecef;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .question-item:hover {
+            border-color: #1a5fb4;
+        }
+        
+        .question-header {
+            padding: 16px 20px;
+            background: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.05rem;
+        }
+        
+        .answer-content {
+            padding: 20px;
+            background: white;
+            display: none;
+            border-top: 2px solid #eaecef;
+        }
+        
+        .answer-content.active {
+            display: block;
+        }
+        
+        .no-questions {
+            text-align: center;
+            padding: 30px;
+            color: #6c757d;
+        }
+        
+        .no-questions i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #dee2e6;
+        }
+        
+        .step-indicator {
+            display: inline-block;
+            background: #1a5fb4;
+            color: white;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #6c757d;
+            font-size: 1rem;
+            border-top: 2px solid #eaecef;
+        }
+        
+        @media (max-width: 992px) {
+            .content-area {
+                flex-direction: column;
+            }
+            
+            .flowchart {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .horizontal-flow {
+                flex-direction: column;
+            }
+            
+            .flow-arrow {
+                margin: 10px 0;
+                transform: rotate(90deg);
+            }
+            
+            .branch-connector {
+                width: 30px;
+                height: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>会员参会流程及常见问题Q&A</h1>
+            <p class="subtitle">为您提供详细的参会指南和问题解答，点击流程步骤查看相关问题</p>
+        </header>
+        
+        <div class="flowchart-container">
+            <h2 class="flowchart-title">参会流程图</h2>
+            <div class="flowchart">
+                <div class="flow-step active" data-step="member-center">
+                    <div class="step-indicator">1</div>
+                    会员中心提报
+                </div>
+                
+                <div class="flow-arrow">→</div>
+                
+                <div class="branch-container">
+                    <div class="flow-step" data-step="guest">
+                        <div class="step-indicator">2</div>
+                        嘉宾
+                    </div>
+                    
+                    <div class="branch-connector"></div>
+                    
+                    <div class="flow-step" data-step="audience">
+                        <div class="step-indicator">3</div>
+                        特邀观众
+                    </div>
+                </div>
+                
+                <div class="flow-arrow">→</div>
+                
+                <div class="flow-step" data-step="pre-audit">
+                    <div class="step-indicator">4</div>
+                    预邀审核
+                </div>
+                
+                <div class="flow-arrow">→</div>
+                
+                <div class="flow-step" data-step="receive-link">
+                    <div class="step-indicator">5</div>
+                    收到注册链接
+                </div>
+                
+                <div class="flow-arrow">→</div>
+                
+                <div class="flow-step" data-step="register">
+                    <div class="step-indicator">6</div>
+                    注册
+                </div>
+                
+                <div class="flow-arrow">→</div>
+                
+                <div class="horizontal-flow">
+                    <div class="flow-step" data-step="register-audit">
+                        <div class="step-indicator">7</div>
+                        注册审核
+                    </div>
+                    
+                    <div class="flow-arrow">→</div>
+                    
+                    <div class="flow-step" data-step="background-check">
+                        <div class="step-indicator">8</div>
+                        背审
+                    </div>
+                    
+                    <div class="flow-arrow">→</div>
+                    
+                    <div class="flow-step" data-step="make-cert">
+                        <div class="step-indicator">9</div>
+                        制证
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-area">
+            <div class="questions-panel">
+                <h3 class="panel-title"><i class="fas fa-question-circle"></i> 会员中心提报相关问题</h3>
+                
+                <div class="search-box">
+                    <input type="text" placeholder="搜索问题...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="questions-list">
+                    <div class="question-item">
+                        <div class="question-header">
+                            <div class="question-text">1. 在哪里提报？</div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="answer-content">
+                            会员中心左侧"提交参会人"，选择"提交参会嘉宾（特邀观众）"，然后"添加参会嘉宾（特邀观众）"，选择对应参加的会议。
+                        </div>
+                    </div>
+                    
+                    <div class="question-item">
+                        <div class="question-header">
+                            <div class="question-text">2. 为什么显示名额已满？</div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="answer-content">
+                            每次论坛活动，各类会员可提报的嘉宾和观众名额有限，请以会议通知为准。
+                            如需取消已提报的参会嘉宾/特邀观众，请先在"提交参会人"处删除数据，再重新提报。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="questions-panel">
+                <h3 class="panel-title"><i class="fas fa-info-circle"></i> 问题详情</h3>
+                <div class="no-questions">
+                    <i class="fas fa-hand-pointer"></i>
+                    <p>点击左侧流程步骤查看相关问题，选择问题查看详细解答</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 会议管理系统 | 会员服务中心 | 常见问题解答</p>
+            <p>如有更多问题，请联系客服：400-123-4567 | service@conference.com</p>
+        </footer>
+    </div>
+
+    <script>
+        // 问题数据
+        const questionsData = {
+            'member-center': [
+                {
+                    question: '1. 在哪里提报？',
+                    answer: '会员中心左侧"提交参会人"，选择"提交参会嘉宾（特邀观众）"，然后"添加参会嘉宾（特邀观众）"，选择对应参加的会议。'
+                },
+                {
+                    question: '2. 为什么显示名额已满？',
+                    answer: '每次论坛活动，各类会员可提报的嘉宾和观众名额有限，请以会议通知为准。如需取消已提报的参会嘉宾/特邀观众，请先在"提交参会人"处删除数据，再重新提报。'
+                }
+            ],
+            'guest': [
+                {
+                    question: '3. 嘉宾是什么意思？',
+                    answer: '嘉宾可以参加开幕式、主论坛和其他非定向邀请活动'
+                }
+            ],
+            'audience': [
+                {
+                    question: '4. 特邀观众是什么意思？',
+                    answer: '特邀观众无法进入开幕式，可以参加主论坛和其他非定向邀请活动。'
+                }
+            ],
+            'pre-audit': [
+                {
+                    question: '5. 为什么预邀审核没通过？',
+                    answer: '通常是英文名不符合标准（国内嘉宾英文姓名需按规范填写拼音，例如张三 Zhang San）'
+                }
+            ],
+            'receive-link': [
+                {
+                    question: '6. 为什么我没收到注册链接？',
+                    answer: '预邀审核通过后，注册链接将发送到预邀填写的手机号和邮箱地址。如未收到，请检查骚扰短信、垃圾邮箱等。'
+                },
+                {
+                    question: '7. 为什么点开链接让我输入邀请码？',
+                    answer: '复制完整链接，在电脑Chrome浏览器上打开，无需输入邀请码。如果在手机或其他浏览器操作，可能需要输入邀请码。邀请码包含在注册链接中，为AP开头的8位数字。例如，注册链接为https://vipcenter.wicinternet.org/invitlink?meetcode=WICxxxxxxxxxxxxxxxx&inviteCode=AP12345678&type=2&lang=cn时，邀请码为：AP12345678'
+                }
+            ],
+            'register': [
+                {
+                    question: '8. 我的注册信息会被用作什么？',
+                    answer: '证件制作和联络人联系。请正确填写信息，以确保您的证件无误，联络人能联系上您。'
+                }
+            ],
+            'register-audit': [
+                {
+                    question: '9. 为什么注册审核没通过？',
+                    answer: '请参照审核驳回的说明。通常有以下几类问题：证件照不合格-请使用白底证件照，确保全脸露出，照片清晰。'
+                }
+            ],
+            'background-check': [],
+            'make-cert': []
+        };
+
+        // 步骤点击事件
+        document.querySelectorAll('.flow-step').forEach(step => {
+            step.addEventListener('click', () => {
+                // 移除所有活动状态
+                document.querySelectorAll('.flow-step').forEach(s => {
+                    s.classList.remove('active');
+                });
+                
+                // 添加当前活动状态
+                step.classList.add('active');
+                
+                const stepId = step.getAttribute('data-step');
+                const questions = questionsData[stepId] || [];
+                
+                // 更新问题面板
+                const questionsPanel = document.querySelector('.questions-panel:first-child');
+                const questionsList = questionsPanel.querySelector('.questions-list');
+                const panelTitle = questionsPanel.querySelector('.panel-title');
+                
+                // 更新标题
+                panelTitle.innerHTML = `<i class="fas fa-question-circle"></i> ${step.textContent.trim()}相关问题`;
+                
+                // 清空问题列表
+                questionsList.innerHTML = '';
+                
+                // 添加问题
+                if (questions.length > 0) {
+                    questions.forEach((q, index) => {
+                        const questionItem = document.createElement('div');
+                        questionItem.className = 'question-item';
+                        questionItem.innerHTML = `
+                            <div class="question-header">
+                                <div class="question-text">${q.question}</div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="answer-content">
+                                ${q.answer}
+                            </div>
+                        `;
+                        questionsList.appendChild(questionItem);
+                    });
+                } else {
+                    questionsList.innerHTML = `
+                        <div class="no-questions">
+                            <i class="fas fa-info-circle"></i>
+                            <p>该步骤暂无常见问题</p>
+                        </div>
+                    `;
+                }
+                
+                // 重新绑定问题点击事件
+                bindQuestionEvents();
+            });
+        });
+        
+        // 问题点击事件
+        function bindQuestionEvents() {
+            document.querySelectorAll('.question-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    content.classList.toggle('active');
+                    
+                    const icon = header.querySelector('i');
+                    if (content.classList.contains('active')) {
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                });
+            });
+        }
+        
+        // 初始绑定问题事件
+        bindQuestionEvents();
+        
+        // 搜索功能
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('keyup', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            document.querySelectorAll('.question-item').forEach(item => {
+                const question = item.querySelector('.question-text').textContent.toLowerCase();
+                const answer = item.querySelector('.answer-content').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
